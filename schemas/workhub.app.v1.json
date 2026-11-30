@@ -128,7 +128,31 @@
         }
       }
     },
+    "toolbar": {
+      "description": "앱 도구 줄 (contract v0.6)",
+      "type": "object",
+      "properties": {
+        "search": {
+          "type": "object",
+          "required": [
+            "enabled"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "placeholder": {
+              "type": "string"
+            }
+          }
+        },
+        "fontScale": {
+          "type": "boolean"
+        }
+      }
+    },
     "topTab": {
+      "description": "옛 이름 (v0.6). 2차까지 toolbar와 같은 뜻으로 받고 경고한다. notifications는 v0.5부터 쓰지 않는다",
       "type": "object",
       "properties": {
         "search": {
