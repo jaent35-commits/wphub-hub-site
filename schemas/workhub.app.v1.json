@@ -177,6 +177,65 @@
         }
       }
     },
+    "notifications": {
+      "description": "GNB 알림으로 보낼 알림 종류 (contract v0.5 6장). 없으면 이 앱은 GNB 알림을 보내지 않는다",
+      "type": "object",
+      "required": [
+        "kinds"
+      ],
+      "properties": {
+        "kinds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,31}$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12
+              },
+              "defaultOn": {
+                "type": "boolean"
+              },
+              "important": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "slackDelivery": {
+          "type": "string",
+          "enum": [
+            "workhub",
+            "app"
+          ]
+        }
+      }
+    },
+    "help": {
+      "description": "앱 안 도움말 화면 (contract v0.6). LNB 아래 \"도움말\"이 이 경로로 간다. 없으면 앱 상세 소개 탭. 외부 주소는 받지 않는다",
+      "type": "object",
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/(?![/\\\\])[^\\s:]*$",
+          "maxLength": 200
+        }
+      }
+    },
     "lnb": {
       "type": "array",
       "minItems": 1,
